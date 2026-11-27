@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Outfit, JetBrains_Mono } from "next/font/google"
+import { Outfit, JetBrains_Mono, Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider } from "@/contexts/language-context"
@@ -9,6 +9,14 @@ import { profile, skillGroups } from "@/lib/portfolio-data"
 // latin-ext is required for Polish diacritics (ą ę ł ś ż ź ć ń ó)
 const outfit = Outfit({ subsets: ["latin", "latin-ext"], variable: "--font-sans", display: "swap" })
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-mono", display: "swap" })
+// portfolio type (font-display / font-body); a font file only downloads where it is used
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-display",
+  display: "swap",
+  axes: ["opsz"],
+})
+const hanken = Hanken_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-body", display: "swap" })
 
 const title = "Pawel Pokorski - Software Engineer | Python, Full-stack, Data & Automation"
 const description =
@@ -105,7 +113,7 @@ export default function RootLayout({
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
-      <body className={`${outfit.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+      <body className={`${outfit.variable} ${jetbrainsMono.variable} ${bricolage.variable} ${hanken.variable} font-sans antialiased`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <LanguageProvider>{children}</LanguageProvider>

@@ -29,7 +29,7 @@ export function GitHubRepos() {
   const [error, setError] = useState<string | null>(null)
 
   const GITHUB_USER = profile.githubUser
-  const CONTRIBUTION_CHART_COLOR = "0891b2" // cyan-600, matches the site accent
+  const CONTRIBUTION_CHART_COLOR = "2e5b45" // bottle green, matches the portfolio accent
 
   useEffect(() => {
     async function fetchData() {
@@ -74,18 +74,19 @@ export function GitHubRepos() {
     fetchData()
   }, [])
 
-  const divider = "divide-y divide-slate-200 border-t border-slate-200 dark:divide-white/10 dark:border-white/10"
+  // portfolio palette (.theme-sand): this section sits on an oat band, the list on a linen panel
+  const panel = "divide-y divide-line rounded-3xl bg-linen px-2 sm:px-3"
 
   // skeleton rows keep the exact shape of the loaded rows so nothing jumps
   const renderLoadingState = () => (
-    <ul className={divider} aria-hidden="true">
+    <ul className={panel} aria-hidden="true">
       {[...Array(3)].map((_, i) => (
-        <li key={i} className="grid gap-3 py-6 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
+        <li key={i} className="grid gap-3 px-4 py-6 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
           <div>
-            <Skeleton className="h-6 w-48 bg-slate-200 dark:bg-white/10" />
-            <Skeleton className="mt-3 h-4 w-full max-w-md bg-slate-200 dark:bg-white/10" />
+            <Skeleton className="h-6 w-48 bg-oat" />
+            <Skeleton className="mt-3 h-4 w-full max-w-md bg-oat" />
           </div>
-          <Skeleton className="h-5 w-40 bg-slate-200 dark:bg-white/10" />
+          <Skeleton className="h-5 w-40 bg-oat" />
         </li>
       ))}
     </ul>
@@ -94,40 +95,34 @@ export function GitHubRepos() {
   const renderContent = () => {
     if (error) {
       return (
-        <p role="alert" className="border-t border-slate-200 pt-6 text-slate-600 dark:border-white/10 dark:text-slate-400">
+        <p role="alert" className="rounded-3xl bg-linen px-6 py-6 text-ink-soft">
           {t("github.error")}: {error}
         </p>
       )
     }
     if (repos.length === 0) {
-      return (
-        <p className="border-t border-slate-200 pt-6 text-slate-600 dark:border-white/10 dark:text-slate-400">
-          {t("github.empty")}
-        </p>
-      )
+      return <p className="rounded-3xl bg-linen px-6 py-6 text-ink-soft">{t("github.empty")}</p>
     }
 
     return (
-      <ul className={divider}>
+      <ul className={panel}>
         {repos.map((repo) => (
-          <li key={repo.id}>
+          <li key={repo.id} className="py-1.5">
             <a
               href={repo.html_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group -mx-4 grid gap-3 rounded-xl px-4 py-6 transition-colors hover:bg-slate-900/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:hover:bg-white/[0.04] sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8"
+              className="group grid gap-3 rounded-2xl px-4 py-5 transition-colors hover:bg-oat/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8"
             >
               <div className="min-w-0">
-                <h3 className="flex items-center gap-2 text-xl font-medium tracking-tight text-slate-900 dark:text-slate-50">
+                <h3 className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight text-ink">
                   <span className="truncate">{repo.name}</span>
                   <ArrowUpRight className="h-4 w-4 shrink-0 -translate-x-1 text-brand opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100" />
                 </h3>
-                {repo.description && (
-                  <p className="mt-1.5 max-w-[65ch] text-slate-600 dark:text-slate-400">{repo.description}</p>
-                )}
+                {repo.description && <p className="mt-1.5 max-w-[65ch] text-ink-soft">{repo.description}</p>}
               </div>
-              <div className="flex items-center gap-5 font-mono text-sm tabular-nums text-slate-600 dark:text-slate-400">
-                {repo.language && <span className="text-slate-900 dark:text-slate-200">{repo.language}</span>}
+              <div className="flex items-center gap-5 text-[15px] tabular-nums text-ink-soft">
+                {repo.language && <span className="font-medium text-ink">{repo.language}</span>}
                 <span className="inline-flex items-center gap-1.5">
                   <Star className="h-4 w-4" aria-hidden="true" />
                   {repo.stargazers_count}
@@ -145,31 +140,29 @@ export function GitHubRepos() {
   }
 
   return (
-    <section id="github-activity" className="py-24 md:py-32">
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <Reveal>
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50 md:text-5xl">
+    <section id="github-activity" className="bg-oat py-20 md:py-24">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-12">
+        <Reveal className="lg:col-span-4">
+          <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink md:text-5xl">
             {t("github.title")}
           </h2>
           {lastCommit && !loading && !error && (
-            <p className="mt-5 flex max-w-full gap-2 font-mono text-sm text-slate-600 dark:text-slate-400">
-              <span className="shrink-0">{t("github.lastCommit")}:</span>
-              <span className="truncate text-slate-900 dark:text-slate-200">{lastCommit.message}</span>
+            <p className="mt-5 text-[15px] text-ink-soft">
+              {t("github.lastCommit")}:{" "}
+              <span className="line-clamp-2 text-ink [overflow-wrap:anywhere]">{lastCommit.message}</span>
             </p>
           )}
         </Reveal>
 
-        <Reveal delay={100} className="mt-12">
+        <Reveal delay={100} className="lg:col-span-8">
           {loading ? renderLoadingState() : renderContent()}
         </Reveal>
 
         {profile.showContributionGraph && (
-          <Reveal className="mt-20">
-            <h3 className="text-xl font-medium tracking-tight text-slate-900 dark:text-slate-50">
-              {t("github.graph")}
-            </h3>
+          <Reveal className="lg:col-span-12">
+            <h3 className="font-display text-xl font-semibold tracking-tight text-ink">{t("github.graph")}</h3>
             {/* ghchart returns a light SVG; invert + hue-rotate keeps the cells readable on dark */}
-            <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-white/[0.03] md:p-6">
+            <div className="mt-6 overflow-x-auto rounded-3xl bg-linen p-4 md:p-6">
               {/* min width keeps the cells legible on phones; the panel scrolls sideways instead */}
               <img
                 src={`https://ghchart.rshah.org/${CONTRIBUTION_CHART_COLOR}/${GITHUB_USER}`}

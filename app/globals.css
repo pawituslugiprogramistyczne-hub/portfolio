@@ -182,6 +182,85 @@
   --viz-negative: #e66767;
 }
 
+/* Portfolio palette ("/", "/pl", 404): beige tones + bottle green.
+   Scoped to .theme-sand so /gpw and the quiz keep their own look. The dark set swaps
+   values under the same names, so components never need dark: variants for these.
+   Contrast (WCAG): ink >= 8:1 on every tone; ink-soft >= 4.7:1 on paper/linen/oat/sand
+   (never put ink-soft on clay); brand >= 4.9:1 on paper/linen/oat/sand. */
+.theme-sand {
+  --paper: 38 42% 91%; /* page */
+  --linen: 40 46% 95%; /* lightest raised surface */
+  --oat: 38 37% 86%; /* tinted band */
+  --sand: 37 36% 78%; /* deeper tile */
+  --clay: 36 35% 70%; /* deepest tile, ink text only */
+  --line: 37 30% 76%;
+  --ink: 38 13% 13%;
+  --ink-soft: 37 13% 32%;
+  /* accent for text, links, buttons */
+  --brand: 151 33% 27%;
+  --brand-foreground: 39 46% 93%;
+  /* accent surface (stats band, featured tile) */
+  --forest: 151 33% 27%;
+  --forest-foreground: 39 46% 93%;
+
+  /* shadcn tokens used by the dropdown, focus rings and bare borders */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --popover: var(--linen);
+  --popover-foreground: var(--ink);
+  --accent: var(--oat);
+  --accent-foreground: var(--ink);
+  --border: var(--line);
+  --ring: var(--brand);
+
+  background-color: hsl(var(--paper));
+  color: hsl(var(--ink));
+}
+.dark .theme-sand {
+  --paper: 48 12% 8%;
+  --linen: 43 12% 11%;
+  --oat: 45 12% 13%;
+  --sand: 44 14% 15%;
+  --clay: 39 17% 19%;
+  --line: 42 13% 20%;
+  --ink: 39 40% 89%;
+  --ink-soft: 36 16% 63%;
+  --brand: 135 25% 69%;
+  --brand-foreground: 60 14% 7%;
+  --forest: 150 27% 17%;
+  --forest-foreground: 39 40% 89%;
+}
+
+/* Skills animation (components/data-pipeline.tsx). JS writes --p (loop time, s) and --out
+   (end fade) on .pipe; each [data-step] gets its progress --k from its own --s/--d.
+   --e eases out (arrivals), --m eases in and out (travel). */
+.pipe [data-step] {
+  --k: clamp(0, calc((var(--p) - var(--s)) / var(--d)), 1);
+  --e: calc(var(--k) * (2 - var(--k)));
+  --m: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
+}
+.pipe .pipe-fade {
+  opacity: calc(var(--k) * var(--out));
+  transform: translateY(calc((1 - var(--e)) * 6px));
+}
+/* a code line brightens and gets a marker as it "runs" */
+.pipe .pipe-run {
+  opacity: calc(0.4 + 0.6 * var(--k) * var(--out));
+}
+.pipe .pipe-run .pipe-mark {
+  opacity: calc(var(--k) * var(--out));
+}
+.pipe .pipe-bar {
+  opacity: var(--out);
+  transform: scaleY(var(--e));
+  transform-origin: bottom;
+}
+/* visible only while travelling */
+.pipe .pipe-mover {
+  opacity: min(1, calc(var(--k) * 6), calc((1 - var(--k)) * 6));
+  transform: translate(calc(var(--m) * var(--hx) * 100%), calc(var(--m) * var(--vy) * 100%));
+}
+
 @layer base {
   * {
     @apply border-border;

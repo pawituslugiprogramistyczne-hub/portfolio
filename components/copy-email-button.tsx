@@ -34,7 +34,8 @@ export function CopyEmailButton({ email, className }: { email: string; className
       size="sm"
       onClick={copy}
       className={cn(
-        "h-9 rounded-full px-3.5 text-slate-700 hover:bg-slate-900/5 hover:text-slate-900 focus-visible:ring-brand dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white",
+        // portfolio palette (.theme-sand); this button is only used there
+        "h-9 rounded-full px-3.5 text-ink-soft hover:bg-ink/[0.06] hover:text-ink focus-visible:ring-brand",
         className,
       )}
     >

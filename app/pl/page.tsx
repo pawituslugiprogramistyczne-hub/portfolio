@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Portfolio } from "@/components/portfolio"
 
 const title = "Paweł Pokorski - Inżynier oprogramowania | Python, Full-stack, Dane i automatyzacja"
@@ -25,6 +25,14 @@ export const metadata: Metadata = {
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Paweł Pokorski - Inżynier oprogramowania" }],
   },
   twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
+}
+
+// browser chrome matches the portfolio paper (light) and its dark background
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f2ebdf" },
+    { media: "(prefers-color-scheme: dark)", color: "#181713" },
+  ],
 }
 
 export default function Page() {

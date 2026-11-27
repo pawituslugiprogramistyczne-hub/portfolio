@@ -18,13 +18,31 @@ const config: Config = {
   	extend: {
   		fontFamily: {
   			sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-  			mono: ['var(--font-mono)', 'ui-monospace', 'monospace']
+  			mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+  			// portfolio only: Bricolage Grotesque for headings, Hanken Grotesk for text
+  			display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+  			body: ['var(--font-body)', 'system-ui', 'sans-serif']
   		},
   		colors: {
-  			// portfolio accent (single hue, taken from the PawIT logo cyan)
+  			// single accent hue: cyan on /gpw, bottle green inside .theme-sand (portfolio)
   			brand: {
   				DEFAULT: 'hsl(var(--brand) / <alpha-value>)',
   				foreground: 'hsl(var(--brand-foreground) / <alpha-value>)'
+  			},
+  			// portfolio palette, defined only inside .theme-sand (app/globals.css)
+  			paper: 'hsl(var(--paper) / <alpha-value>)',
+  			linen: 'hsl(var(--linen) / <alpha-value>)',
+  			oat: 'hsl(var(--oat) / <alpha-value>)',
+  			sand: 'hsl(var(--sand) / <alpha-value>)',
+  			clay: 'hsl(var(--clay) / <alpha-value>)',
+  			line: 'hsl(var(--line) / <alpha-value>)',
+  			ink: {
+  				DEFAULT: 'hsl(var(--ink) / <alpha-value>)',
+  				soft: 'hsl(var(--ink-soft) / <alpha-value>)'
+  			},
+  			forest: {
+  				DEFAULT: 'hsl(var(--forest) / <alpha-value>)',
+  				foreground: 'hsl(var(--forest-foreground) / <alpha-value>)'
   			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',

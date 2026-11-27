@@ -54,6 +54,8 @@ const translations = {
     "about.data": "Data processing and analysis",
     "about.automation": "Process automation",
     "about.dashboards": "Dashboards and data visualization",
+    "about.film.caption": "PawIT in 14 seconds: from a raw CSV file to a live dashboard.",
+    "about.film.label": "PawIT brand film: a client asks for a dashboard from orders.csv, the app builds it and new orders are counted live.",
 
     // Experience Section
     "experience.title": "Experience",
@@ -86,6 +88,9 @@ const translations = {
     "skills.data": "Data",
     "skills.databases": "Databases",
     "skills.devops": "DevOps",
+    "skills.pipeline.caption": "From raw data to a dashboard, with the stack I use every day.",
+    "skills.pipeline.label":
+      "Animation: CSV rows are summed in Python with Pandas, served by a FastAPI endpoint and drawn as a bar chart in React.",
 
     // GitHub activity
     "github.title": "Recent GitHub Activity",
@@ -302,6 +307,8 @@ const translations = {
     "about.data": "Przetwarzanie i analiza danych",
     "about.automation": "Automatyzacja procesów",
     "about.dashboards": "Dashboardy i wizualizacja danych",
+    "about.film.caption": "PawIT w 14 sekund: od surowego pliku CSV do działającego dashboardu.",
+    "about.film.label": "Film marki PawIT: klient prosi o dashboard z pliku orders.csv, aplikacja go buduje, a nowe zamówienia liczą się na bieżąco.",
 
     // Experience Section
     "experience.title": "Doświadczenie",
@@ -334,6 +341,9 @@ const translations = {
     "skills.data": "Dane",
     "skills.databases": "Bazy danych",
     "skills.devops": "DevOps",
+    "skills.pipeline.caption": "Od surowych danych do dashboardu, w stacku, którego używam na co dzień.",
+    "skills.pipeline.label":
+      "Animacja: wiersze CSV są sumowane w Pythonie (Pandas), udostępniane przez endpoint FastAPI i rysowane jako wykres słupkowy w React.",
 
     // GitHub activity
     "github.title": "Ostatnia aktywność na GitHubie",

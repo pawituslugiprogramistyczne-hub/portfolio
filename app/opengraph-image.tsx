@@ -7,8 +7,11 @@ export const alt = "Pawel Pokorski - Software Engineer"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
-const cyan = "#4fd1dc"
-const blue = "#6b93ff"
+// portfolio palette: beige paper, warm ink, bottle green (see .theme-sand in app/globals.css)
+const paper = "#f2ebdf"
+const ink = "#24211c"
+const inkSoft = "#5c5447"
+const green = "#2e5b45"
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -21,23 +24,24 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "radial-gradient(circle at 85% 15%, #0b3a4a 0%, #020617 55%)",
-          color: "#f8fafc",
+          background: paper,
+          borderBottom: `24px solid ${green}`,
+          color: ink,
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "baseline", fontSize: 40, fontWeight: 700 }}>
-          <span style={{ color: cyan, marginRight: 14 }}>{"</>"}</span>
-          <span style={{ color: blue }}>Paw</span>
-          <span style={{ color: cyan, marginLeft: 4 }}>IT</span>
+          <span style={{ color: green, marginRight: 14 }}>{"</>"}</span>
+          <span>Paw</span>
+          <span style={{ color: green, marginLeft: 4 }}>IT</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>{profile.name}</div>
-          <div style={{ marginTop: 28, fontSize: 38, color: "#94a3b8" }}>
+          <div style={{ marginTop: 28, fontSize: 32, color: inkSoft }}>
             Software Engineer | Python | Full-stack | Data & Automation
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 28, color: cyan }}>{profile.siteUrl.replace("https://", "")}</div>
+        <div style={{ display: "flex", fontSize: 28, color: green }}>{profile.siteUrl.replace("https://", "")}</div>
       </div>
     ),
     size,
